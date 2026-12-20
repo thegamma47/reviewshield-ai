@@ -172,6 +172,13 @@ Interactive docs are at `http://localhost:8000/docs`.
 
 ## Deployment
 
+Live demo: https://reviewshield-ai-tawny.vercel.app (API: https://reviewshield-ai-api.vercel.app)
+
+**Backend: Vercel (Python)**
+Deploy `backend/` as its own Vercel project: `vercel deploy --prod` from `backend/`. `index.py` exposes the
+FastAPI app. Set `CORS_ORIGINS` to the frontend URL. On Vercel, SQLite lives in per-instance `/tmp`, so saved
+history is temporary. Use `DATABASE_URL` with Postgres for durable history.
+
 **Backend: Hugging Face Spaces (Docker) or any container host**
 1. Create a Space with the *Docker* SDK and push the contents of `backend/` to it, including `models/`.
 2. The `Dockerfile` serves on port 7860 as a non-root user.
