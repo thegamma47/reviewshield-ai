@@ -172,7 +172,7 @@ Interactive docs are at `http://localhost:8000/docs`.
 
 ## Deployment
 
-Live demo: https://reviewshield-hq.vercel.app (API: https://reviewshield-ai-api.vercel.app)
+Live demo: https://reviewshield-ai-18rr.vercel.app (API: https://reviewshield-ai-nu.vercel.app)
 
 **Backend: Vercel (Python)**
 Deploy `backend/` as its own Vercel project: `vercel deploy --prod` from `backend/`. `index.py` exposes the
