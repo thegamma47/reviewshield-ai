@@ -4,6 +4,13 @@ Explainable detection of fake, computer-generated, deceptive, promotional, dupli
 customer reviews. It uses trained machine-learning models (no paid AI APIs) and gives probability-based
 results with evidence for each one.
 
+**Live demo:** https://reviewshield-ai-18rr.vercel.app
+
+![Results for a file of 67 reviews](reports/screenshot.png)
+
+To try it, open [Single review](https://reviewshield-ai-18rr.vercel.app/analyze), pick an example and select
+**Analyze**.
+
 > ReviewShield produces **estimates from writing patterns, not proof**. Use it to decide which reviews a
 > human should look at, not to delete reviews automatically.
 
@@ -168,11 +175,16 @@ Interactive docs are at `http://localhost:8000/docs`.
 - Inputs are validated with Pydantic (length limits, empty text rejected, NUL bytes stripped).
 - Rate limiting is per IP. It is in-memory, so use a shared store such as Redis behind several workers.
 - CSV export prefixes cells starting with `= + - @` to prevent spreadsheet formula injection.
-- CORS is restricted to `CORS_ORIGINS`.
+- CORS is restricted to `CORS_ORIGINS`. The default allows `http://localhost:3000` and the live demo.
 
 ## Deployment
 
-Live demo: https://reviewshield-ai-18rr.vercel.app (API: https://reviewshield-ai-nu.vercel.app)
+The live demo is two Vercel projects from this repository: the frontend at
+https://reviewshield-ai-18rr.vercel.app and the API at https://reviewshield-ai-nu.vercel.app.
+
+If the app shows "Cannot reach the ReviewShield API" while the API's `/api/health` works, the API is not
+allowing the frontend's address. Add it to `CORS_ORIGINS` (with `https://`, without a trailing `/`) or to
+`DEFAULT_CORS_ORIGINS` in `backend/app/config.py`, then redeploy the backend.
 
 **Backend: Vercel (Python)**
 Deploy `backend/` as its own Vercel project: `vercel deploy --prod` from `backend/`. `index.py` exposes the
